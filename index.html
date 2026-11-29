@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoop Ahoys - Institucional</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>🍦 Scoop Ahoys</strong><nav><a href="#sobre">Sobre</a><a href="#sabores">Sabores</a><a href="#sorteio">Sorteio</a><a href="#contato">Contato</a></nav></header>
+<section class="hero"><h1>Sorvete que refresca o seu dia</h1><p>Sabores artesanais feitos com carinho.</p><p style="margin-top:14px"><span id="status" class="badge"></span></p></section>
+<main>
+<h2 id="sobre">Quem somos</h2>
+<p>A Scoop Ahoys é uma sorveteria que combina receitas tradicionais, ingredientes selecionados e um atendimento divertido.</p>
+<h2 id="sabores">Nossos sabores</h2>
+<div class="chips" id="filtros"></div>
+<div class="grade" id="lista"></div>
+<div class="card" id="detalhe" style="margin-top:16px" hidden></div>
+<h2 id="sorteio">Não sabe qual escolher?</h2>
+<div class="card"><p>Deixe a gente sugerir uma combinação de duas bolas.</p><p id="sugestao" style="font-size:1.3rem;margin:10px 0"></p><button type="button" onclick="sortear()">Sugerir sabores</button></div>
+<h2 id="contato">Visite a loja</h2>
+<p>Segunda a domingo, das 11h às 22h.</p>
+<div class="card" style="margin-top:12px"><h3>Fale com a gente</h3><label>Seu nome<input id="nome"></label><label>Mensagem<input id="msg"></label><button type="button" onclick="enviar()">Enviar</button><p id="ok" class="mut"></p></div>
+<p style="margin-top:16px"><a class="btn" href="http://delivery.ad.scoopahoys.test">Peça pelo delivery</a></p>
+</main>
+<footer>Projeto escolar fict&iacute;cio &middot; Scoop Ahoys</footer>
+<script src="script.js"></script>
+</body>
+</html>
