@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoop Ahoys - Portal interno</title>
+<link rel="stylesheet" href="style - 3.css">
+</head>
+<body>
+<header><strong>🍦 Scoop Ahoys</strong><nav><a href="#avisos">Avisos</a><a href="#turnos">Turnos</a><a href="#checklist">Checklist</a><a href="#troco">Troco</a></nav></header>
+<section class="hero"><h1>Portal interno</h1><p>Informações para funcionários. <span id="relogio"></span></p></section>
+<main>
+<h2 id="avisos">Avisos</h2>
+<div class="chips" id="fAv"></div><div class="grade" id="av"></div>
+<h2 id="turnos">Turnos</h2>
+<table><tr><th>Turno</th><th>Horário</th><th>Responsabilidade</th><th></th></tr>
+<tr id="t1"><td>Manhã</td><td>10h às 16h</td><td>Abertura e estoque</td><td></td></tr>
+<tr id="t2"><td>Noite</td><td>16h às 22h</td><td>Atendimento e fechamento</td><td></td></tr></table>
+<h2 id="checklist">Checklist de abertura</h2>
+<div class="card"><div id="chk"></div><p class="mut" id="prog" style="margin-top:8px"></p><button type="button" class="sec" onclick="zerar()">Zerar</button></div>
+<h2 id="troco">Calculadora de troco</h2>
+<div class="card"><label>Total da compra (R$)<input id="tc" type="number" step="0.01" oninput="troco()"></label><label>Valor recebido (R$)<input id="rc" type="number" step="0.01" oninput="troco()"></label><p style="font-size:1.2rem"><b id="rs">—</b></p></div>
+</main>
+<footer>Projeto escolar fict&iacute;cio &middot; Scoop Ahoys</footer>
+<script src="script - 3.js"></script>
+</body>
+</html>

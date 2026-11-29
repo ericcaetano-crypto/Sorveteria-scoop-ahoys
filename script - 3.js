@@ -1,0 +1,15 @@
+var SABORES = [['Morango','#ff6f91','Cremoso, com pedaços de fruta.','cremoso',8],['Chocolate','#7b4a32','Cacau intenso e raspas crocantes.','cremoso',9],['Baunilha','#f6dd9a','O clássico que combina com tudo.','cremoso',7],['Pistache','#9ccc65','Suave, com pistache torrado.','cremoso',11],['Limão','#d4e157','Sorbet refrescante.','sorbet',7],['Flocos','#cfd8dc','Creme com flocos de chocolate.','cremoso',8],['Maracujá','#ffc83d','Sorbet azedinho e tropical.','sorbet',7],['Coco','#f4efe6','Leve, com coco ralado.','cremoso',8]];
+
+var AV=[['Higiene','Lave as mãos e use touca antes de manusear os produtos.','seguranca'],['Estoque','Conferência dos freezers no início de cada turno.','operacao'],['Atendimento','Confirme o pedido com o cliente antes de servir.','operacao'],['Freezers','Temperatura ideal: -18 °C. Avise a administração se subir.','seguranca']],
+ ITENS=['Ligar freezers e conferir -18 °C','Higienizar bancadas e utensílios','Conferir estoque de casquinhas e copos','Abrir caixa e conferir o troco','Atualizar o cardápio do dia'],fa='todos',marc={};
+try{marc=JSON.parse(localStorage.getItem('sa_chk')||'{}')}catch(e){}
+function avisos(){var f=document.getElementById('fAv');f.innerHTML='';[['todos','Todos'],['seguranca','Segurança'],['operacao','Operação']].forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c[1];b.className=fa===c[0]?'on':'sec';b.onclick=function(){fa=c[0];avisos()};f.appendChild(b)});
+ var g=document.getElementById('av');g.innerHTML='';AV.filter(function(a){return fa==='todos'||a[2]===fa}).forEach(function(a){g.innerHTML+='<article class="card"><h3>'+a[0]+'</h3><p>'+a[1]+'</p></article>'})}
+function checklist(){var c=document.getElementById('chk');c.innerHTML='';var n=0;ITENS.forEach(function(t,i){var l=document.createElement('label');l.style.display='block';var x=document.createElement('input');x.type='checkbox';x.style.cssText='width:auto;margin:0 8px 0 0';x.checked=!!marc[i];if(x.checked)n++;x.onchange=function(){marc[i]=x.checked;try{localStorage.setItem('sa_chk',JSON.stringify(marc))}catch(e){}checklist()};l.appendChild(x);l.appendChild(document.createTextNode(t));c.appendChild(l)});
+ document.getElementById('prog').textContent=n+' de '+ITENS.length+' concluídos'+(n===ITENS.length?' ✅':'')}
+function zerar(){marc={};try{localStorage.removeItem('sa_chk')}catch(e){}checklist()}
+function troco(){var t=parseFloat(document.getElementById('tc').value),r=parseFloat(document.getElementById('rc').value),o=document.getElementById('rs');
+ if(isNaN(t)||isNaN(r)){o.textContent='—';return}o.textContent=r<t?'Faltam R$ '+(t-r).toFixed(2).replace('.',','):'Troco: R$ '+(r-t).toFixed(2).replace('.',',')}
+function relogio(){var d=new Date(),h=d.getHours();document.getElementById('relogio').textContent=d.toLocaleTimeString('pt-BR');
+ [['t1',10,16],['t2',16,22]].forEach(function(t){var tr=document.getElementById(t[0]),on=h>=t[1]&&h<t[2];tr.style.fontWeight=on?'700':'400';tr.cells[3].textContent=on?'◀ turno atual':''})}
+avisos();checklist();relogio();setInterval(relogio,1000);
