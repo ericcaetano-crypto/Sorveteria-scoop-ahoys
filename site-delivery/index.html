@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoop Ahoys - Delivery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>🍦 Scoop Ahoys</strong><nav><a href="#cardapio">Cardápio</a><a href="#carrinho">Carrinho</a></nav></header>
+<section class="hero"><h1>Delivery</h1><p>Monte seu pedido (demonstração).</p></section>
+<main>
+<h2 id="cardapio">Cardápio</h2>
+<div class="chips" id="tam"></div>
+<div class="grade" id="lista"></div>
+<h2 id="carrinho">Seu carrinho</h2>
+<div class="card"><ul id="itens" style="list-style:none"></ul>
+<label><input type="checkbox" id="cobertura" style="width:auto;margin-right:6px" onchange="mostrar()">Cobertura de calda (+ R$ 2,00 por item)</label>
+<label>Cupom<input id="cupom" placeholder="Tente SCOOP10" oninput="mostrar()"></label>
+<div class="chips"><button type="button" id="bEntrega" onclick="modo('entrega')">Entrega (+ R$ 5,00)</button><button type="button" id="bRet" onclick="modo('retirada')">Retirada</button></div>
+<p>Subtotal: <span id="sub"></span> · Desconto: <span id="desc"></span> · Entrega: <span id="ent"></span></p>
+<p style="font-size:1.3rem"><b>Total: <span id="total">R$ 0,00</span></b></p>
+<label>Nome<input id="nome"></label><label id="lEnd">Endereço<input id="end"></label>
+<button type="button" id="finalizar" onclick="finalizar()" disabled>Finalizar pedido</button><p id="aviso" style="margin-top:10px"></p></div>
+</main>
+<footer>Projeto escolar fict&iacute;cio &middot; Scoop Ahoys</footer>
+<script src="script.js"></script>
+</body>
+</html>
